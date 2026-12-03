@@ -1,7 +1,7 @@
 # 工作与学习中的 Agent Skills
 
 这里收集了我在日常工作和学习中逐步整理的一些 Agent Skills：论文精读、PDF 内容抽取、
-跨机器继续 Codex 会话，以及科技展示网页的设计与动效实现。
+跨机器继续 Codex 会话、科技展示网页的设计与动效实现，以及 Antigravity 登录与代理排障。
 
 这些 skill 来自实际使用中的尝试、踩坑和复盘。我会边用边改，也希望公开后接受大家监督：
 如果你发现步骤不合理、事实不准确、依赖已经过时、权限范围过大，或者结果不符合说明，
@@ -17,6 +17,7 @@ and improvements are welcome.
 | `pdf-extract` | 抽取 PDF 图、表、公式与说明 | [SKILL.md](./pdf-extract/SKILL.md) |
 | `codex-session-migrate` | 迁移 Codex 会话历史、附件与工作文件 | [SKILL.md](./codex-session-migrate/SKILL.md) |
 | `perception-web-motion` | 科技展示网页、同步动效与 GitHub README 适配 | [SKILL.md](./perception-web-motion/SKILL.md) |
+| `antigravity-login-repair` | Antigravity 本机与 SSH 登录排障、持久代理和最终认证验证 | [SKILL.md](./antigravity-login-repair/SKILL.md) |
 
 ## 安装 Agent Skill
 
@@ -132,6 +133,37 @@ python3 -m http.server 8080 --directory perception-web-motion/assets/starter
 
 浏览器打开 `http://localhost:8080`。示例为预设数据回放，没有连接模型。
 
+### [`antigravity-login-repair/`](./antigravity-login-repair/) — Antigravity 登录与代理排障
+
+把实际排障中遇到的授权码交换失败、GUI 后台未继承代理、SSH 反向转发、
+旧环境覆盖、账号地区资格拒绝，以及“浏览器报错但后台随后登录成功”整理成可复用流程。
+附带只读诊断、应用专用 SSH 入口，以及可预览、备份和撤销的持久配置安装器。
+配置入口按实际 SSH 目标工作，不依赖作者的电脑路径、代理端口或主机名单。
+
+前置条件是符合当前官方资格要求的 Google 账号，以及后台能稳定访问 Google 服务的网络。
+直连可用时不强制 VPN；需要代理时，浏览器插件通常不足以覆盖本机后台和 SSH 远端。
+本机 Python 3.9+，网络探测需要 `curl`，SSH 场景需要可用的 OpenSSH 路由与认证；
+远端辅助诊断也需要 Python 3.9+。反向隧道方案要求允许回环端口转发，并保持本机和代理在线。
+
+macOS、Linux、Windows 均提供诊断路径；自动安装与 SSH wrapper 限 macOS/Linux 的 bash/zsh，
+且需检测应用版本能力。Windows 提供操作指引，Linux GUI 与新版本仍需实机验收。
+该 skill 能修复有证据的网络与配置问题，不能保证账号资格或替代用户完成 Google 登录。
+
+主入口：[`antigravity-login-repair/SKILL.md`](./antigravity-login-repair/SKILL.md)。
+安装到 Codex：
+
+```bash
+npx skills add asdasas1212/skill --skill antigravity-login-repair --agent codex --full-depth
+```
+
+调用示例：`使用 $antigravity-login-repair，检查并修复这台电脑及当前 SSH 连接的 Antigravity 登录问题，让我正常点击图标即可使用。`
+
+此 skill 不随论文 CLI 安装。隔离测试不连接真实主机，也不修改用户 shell 配置：
+
+```bash
+python3 -m unittest discover -s antigravity-login-repair/tests -v
+```
+
 ## 安装（首次使用）
 
 ```bash
@@ -179,6 +211,7 @@ paper-preread phase6 --out-dir ./paper-output --parent "$PARENT_TOKEN" --profile
 | pdf-extract | v1 | doclayout-yolo + ultralytics + paddleocr + unimernet 流水线 |
 | codex-session-migrate | 2026-11-19 | 跨主机会话历史与文件迁移、完整性校验及实测记录 |
 | perception-web-motion | 2026-11-20 | WeVisOne-VL 源码拆解、同步演示机制、原创网页起点与 README 适配 |
+| antigravity-login-repair | 2026-12-03 | 本机/SSH 登录分阶段诊断、持久代理、回调超时与账号资格区分 |
 
 ## 配套工具（非本仓库但常组合用）
 

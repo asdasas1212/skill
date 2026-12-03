@@ -1,0 +1,4 @@
+interface:
+  display_name: "Antigravity 登录修复"
+  short_description: "诊断并修复 Antigravity 本地与 SSH 登录、代理继承和回调超时问题"
+  default_prompt: "使用 $antigravity-login-repair 检查并修复这台电脑上的 Antigravity 登录问题，验证代理和最终登录状态。"

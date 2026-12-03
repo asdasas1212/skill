@@ -26,6 +26,7 @@
 ```bash
 npm test
 python3 -m unittest discover -s codex-session-migrate/tests -v
+python3 -m unittest discover -s antigravity-login-repair/tests -v
 ```
 
 论文模型推理需要额外下载运行依赖与权重；PR 中说明是否实际运行即可。
